@@ -1,0 +1,24 @@
+name: zSTags
+version: 1.0.0
+main: com.zs.tags.ZSTags
+api-version: '1.21'
+author: SoyBughatti
+description: Tags tipo AURA para tab y chat con menú
+softdepend: [PlaceholderAPI, LuckPerms, TAB]
+
+commands:
+  zstags:
+    description: Comando principal de zSTags
+    aliases: [tag, tags]
+    usage: /<command>
+
+permissions:
+  zstags.use:
+    description: Abrir el menú y equipar tags
+    default: true
+  zstags.admin:
+    description: Comandos de administración
+    default: op
+  zstags.tag.*:
+    description: Acceso a todos los tags
+    default: false
