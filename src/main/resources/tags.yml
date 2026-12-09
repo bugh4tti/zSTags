@@ -1,0 +1,73 @@
+# ============================================================
+#  zSTags - tags.yml
+#  Variables para lores: {id} {name} {display} {preview} {category}
+#  {category-label} {obtain} {permission} {status} y las de config.yml
+#  Si una línea queda vacía por una variable vacía, se borra sola.
+#
+#  Lore: cada tag puede tener su propio "lore:", cada categoría su
+#  "lore:", y si no tienen se usa "lore-template". Así editás UNA vez
+#  y se actualizan los 40+ tags.
+#
+#  Permiso de cada tag: zstags.tag.<id> (o "permission:" propio).
+# ============================================================
+
+item-names:
+  selected: "&a— {name}"
+  available: "&e— {name}"
+  locked: "&c— {name}"
+
+lore-template:
+  - "&7@{server}"
+  - ""
+  - "&e♬ Información"
+  - ""
+  - "&f# Tag {category-label} &e{name}"
+  - "&f# Vista previa &8• {preview} &8•"
+  - "{obtain}"
+  - ""
+  - "{status}"
+
+categories:
+  especial:
+    label: "Especial"
+    obtain: "{obtain-caja}"
+  pais:
+    label: "País"
+    obtain: ""
+  simbolo:
+    label: "Símbolo"
+    obtain: "{obtain-caja}"
+
+tags:
+  aura:
+    name: "Aura"
+    category: especial
+    display: "#B100FF&lA#C21CF6&lU#D338EC&lR#E454E2&lA"
+    material: NAME_TAG
+
+  hacker:
+    name: "Hacker"
+    category: especial
+    display: "#00FF55&lH#10F060&lA#20E06B&lC#30D076&lK#40C081&lE#50B08C&lR"
+    material: NAME_TAG
+
+  lover:
+    name: "Lover"
+    category: especial
+    display: "#FF4DA6&lL#FF3D95&lO#FF2D84&lV#FF1D73&lE#FF0D62&lR"
+    material: NAME_TAG
+
+  mexico:
+    name: "México"
+    category: pais
+    display: "#00A650&lM#FFFFFF&lE#E8112D&lX"
+    material: NAME_TAG
+
+  estrella:
+    name: "Estrella"
+    category: simbolo
+    display: "&e★"
+    material: NAME_TAG
+    # Ejemplo de lore propio y permiso propio:
+    # permission: "rango.vip"
+    # obtain: "&7Solo para &6VIP&7."
