@@ -1,0 +1,142 @@
+# ============================================================
+#  zSTags - config.yml
+#  Colores: &a, &l, hex #RRGGBB y degradado por letra: #RRGGBB&lX
+#
+#  Placeholders (PlaceholderAPI):
+#   %zstags_tag%          tag con formato (formats.tag)
+#   %zstags_tag_display%  solo el display del tag
+#   %zstags_tag_name%     nombre del tag
+#   %zstags_tag_id%       id del tag
+#   %zstags_tag_category% categoría del tag
+#   %zstags_tag_has%      true/false si tiene un tag equipado
+#   %zstags_tag_owned%    cantidad de tags que tiene
+#   %zstags_tag_total%    cantidad total de tags
+# ============================================================
+
+# Variables globales: se usan como {nombre} en config.yml y tags.yml.
+# Pueden contener otras variables. Cambiás una vez y se actualizan todos los lores.
+variables:
+  server: "Mi Network"
+  discord: "discord.gg/tuserver"
+  obtain-caja: "&7Este tag se gana en la &dCaja Tags&7."
+
+formats:
+  # {tag} usa este formato. Si el jugador no tiene tag, {tag} se borra solo.
+  # Ejemplo con corchetes: "&8[{display}&8]"
+  tag: "{display}"
+  tab:
+    enabled: true
+    # {player} = nombre. Podés usar PlaceholderAPI (ej: %luckperms_prefix%)
+    format: "{player} {tag}"
+  chat:
+    # Si usás LPC poné enabled: false y usá %zstags_tag% en el formato de LPC
+    enabled: true
+    format: "{tag} &f{player}&8: &7{message}"
+
+settings:
+  # Al entrar, si el jugador ya no tiene permiso del tag, se le quita
+  validate-on-join: true
+
+menu:
+  title: "&8▪ &0Menú de Tags &8▪"
+  rows: 6
+  selected-glow: true
+  locked-material: "BLACK_CONCRETE"
+  tag-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 37, 38, 39, 40, 41, 42, 43]
+  filler:
+    enabled: false
+    material: "GRAY_STAINED_GLASS_PANE"
+  sounds:
+    click: "ui.button.click"
+    equip: "entity.experience_orb.pickup"
+    deny: "entity.villager.no"
+  items:
+    close:
+      enabled: true
+      slot: 48
+      material: "BARRIER"
+      name: "&c✗ &fCerrar menú"
+      lore:
+        - "&7@{server}"
+        - ""
+        - "&e♬ Navegación"
+        - ""
+        - "&c— ¡Click para cerrar! —"
+    info:
+      enabled: true
+      slot: 49
+      material: "PLAYER_HEAD"
+      name: "&f{player}"
+      lore:
+        - "&7@{server}"
+        - ""
+        - "&e♬ Información"
+        - ""
+        - "&f# Tag actual {tag}"
+        - "&f# Tags &e{owned}&7/&e{total}"
+        - "&f# Página &e{page}&7/&e{pages}"
+    remove:
+      enabled: true
+      slot: 50
+      material: "RED_DYE"
+      name: "&c✗ &fQuitar tag"
+      lore:
+        - "&7@{server}"
+        - ""
+        - "&e♬ Navegación"
+        - ""
+        - "&c— ¡Click para quitar tu tag! —"
+    previous:
+      enabled: true
+      slot: 45
+      material: "ARROW"
+      name: "&f« Página anterior"
+      lore:
+        - "&7@{server}"
+        - ""
+        - "&e♬ Navegación"
+        - ""
+        - "&e— ¡Click para volver! —"
+    next:
+      enabled: true
+      slot: 53
+      material: "ARROW"
+      name: "&fPágina siguiente »"
+      lore:
+        - "&7@{server}"
+        - ""
+        - "&e♬ Navegación"
+        - ""
+        - "&e— ¡Click para avanzar! —"
+
+messages:
+  prefix: "&8[&dzSTags&8] "
+  no-permission: "{prefix}&cNo tenés permiso para hacer eso."
+  player-only: "{prefix}&cSolo los jugadores pueden usar este comando."
+  unknown-tag: "{prefix}&cNo existe el tag &f{id}&c."
+  locked: "{prefix}&cNo tenés ese tag."
+  equipped: "{prefix}&aTe equipaste el tag {display}&a."
+  equipped-title: "&a¡Tag equipado!"
+  equipped-subtitle: "{display}"
+  removed: "{prefix}&cTe quitaste tu tag."
+  no-tag: "{prefix}&cNo tenés ningún tag equipado."
+  no-tag-name: "&cNinguno"
+  reloaded: "{prefix}&aConfiguración y tags recargados."
+  player-not-found: "{prefix}&cEse jugador no está conectado."
+  forced: "{prefix}&aLe pusiste el tag {display} &aa &f{player}&a."
+  forced-removed: "{prefix}&aLe quitaste el tag a &f{player}&a."
+  forced-target: "{prefix}&aUn administrador te puso el tag {display}&a."
+  usage-force: "{prefix}&cUso: /tags force <jugador> <tag|none>"
+  list-header: "{prefix}&7Tags disponibles &8({owned}/{total})&7:"
+  list-line: "&8 - {display} &8({id}) {state}"
+  status-selected: "&a— ¡Seleccionado! —"
+  status-available: "&e— ¡Click para equipar! —"
+  status-locked: "&c— ¡No disponible! —"
+  help:
+    - "&8&m                    &r &dzSTags &8&m                    "
+    - "&f/tags &7- Abre el menú de tags"
+    - "&f/tags set <tag> &7- Equipa un tag"
+    - "&f/tags remove &7- Quita tu tag"
+    - "&f/tags list &7- Lista de tags"
+    - "&f/tags force <jugador> <tag|none> &7- Admin"
+    - "&f/tags reload &7- Admin"
